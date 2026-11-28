@@ -1,0 +1,20 @@
+  PASS live: fresh visitor total 0
+  PASS live: fresh visitor empty state
+  PASS live: supply card visible
+  PASS live: card shows not enough usage data
+  PASS live: after 2 uses 200 left
+  PASS live: daily use 12.5 ml/day
+  PASS live: depletion in 16 days
+  PASS live: after refill 400 left
+  PASS live: after refill In Stock
+  PASS live: history has 3 entries after reload
+  PASS live: service worker controls page
+  PASS live: offline reload shows app
+  PASS live: offline reload keeps supply
+  PASS live: no overflow at 375px
+  PASS live: bottom nav visible at 375px
+  PASS live: zero page errors (0)
+  PASS live: zero console errors (0)
+  PASS live: zero external requests (0)
+
+18 passed, 0 failed
