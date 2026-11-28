@@ -1,0 +1,1 @@
+{"description":"RefillRadar — household consumption and refill tracker. Static site, no backend.","name":"refillradar","private":true,"scripts":{"test":"node tests/refillradar-unit.js","test:browser":"node tests/refillradar-test.cjs","test:responsive":"node tests/refillradar-responsive.cjs","test:verify":"node tests/refillradar-verify.cjs"},"version":"1.0.0"}

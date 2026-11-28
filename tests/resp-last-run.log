@@ -1,0 +1,27 @@
+  INFO 320px #/dashboard: innerWidth=320, scrollWidth=320, overflowing=[]
+  PASS 320px #/dashboard: no horizontal overflow (inner 320, scroll 320)
+  INFO 320px #/supplies: innerWidth=320, scrollWidth=320, overflowing=[]
+  PASS 320px #/supplies: no horizontal overflow (inner 320, scroll 320)
+  INFO 320px #/history: innerWidth=320, scrollWidth=320, overflowing=[]
+  PASS 320px #/history: no horizontal overflow (inner 320, scroll 320)
+  INFO 320px #/settings: innerWidth=320, scrollWidth=320, overflowing=[]
+  PASS 320px #/settings: no horizontal overflow (inner 320, scroll 320)
+  PASS 320px: bottom nav visible
+  PASS 320px: sidebar hidden
+  PASS 320px: card visible
+  PASS 320px: form saves a supply
+  PASS 320px: usage records (240 left)
+  INFO 1920px #/dashboard: innerWidth=1920, scrollWidth=1920, overflowing=[]
+  PASS 1920px #/dashboard: no horizontal overflow (inner 1920, scroll 1920)
+  INFO 1920px #/supplies: innerWidth=1920, scrollWidth=1920, overflowing=[]
+  PASS 1920px #/supplies: no horizontal overflow (inner 1920, scroll 1920)
+  INFO 1920px #/history: innerWidth=1920, scrollWidth=1920, overflowing=[]
+  PASS 1920px #/history: no horizontal overflow (inner 1920, scroll 1920)
+  INFO 1920px #/settings: innerWidth=1920, scrollWidth=1920, overflowing=[]
+  PASS 1920px #/settings: no horizontal overflow (inner 1920, scroll 1920)
+  PASS 1920px: sidebar visible
+  PASS 1920px: bottom nav hidden
+  PASS zero page errors (0)
+  PASS zero console errors (0)
+
+17 passed, 0 failed

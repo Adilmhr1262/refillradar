@@ -1,0 +1,94 @@
+  PASS fresh: total 0
+  PASS fresh: low 0
+  PASS fresh: out 0
+  PASS fresh: due 0
+  PASS fresh: dashboard empty state visible
+  PASS fresh: upcoming empty note
+  PASS card shows name
+  PASS card shows category
+  PASS card shows 250 / 1,000 ml
+  PASS card shows 25% left
+  PASS card badge Running Low
+  PASS card shows purchase date
+  PASS card shows notes
+  PASS card shows not enough usage data
+  PASS stats: total 1
+  PASS stats: low 1
+  PASS 1-char name rejected, dialog stays open
+  PASS 1-char name shows error
+  PASS remaining over capacity rejected
+  PASS threshold 0 rejected
+  PASS future purchase date rejected
+  PASS rejected adds saved nothing (still 1 supply)
+  PASS after 1st usage: 200 left
+  PASS after 1st usage: still not enough data
+  PASS after 2nd usage: 150 left
+  PASS daily use is 12.5 ml/day
+  PASS depletion date Dec 10, 2026 (in 12 days)
+  PASS stats: due 0 (12 days out)
+  PASS usage over remaining rejected, dialog stays open
+  PASS usage error names what is left
+  PASS future usage date rejected
+  PASS rejected usage saved nothing (still 150)
+  PASS after refill: 650 left
+  PASS after refill: badge In Stock
+  PASS history has 3 entries
+  PASS history shows 2 Used events
+  PASS history shows 1 Refilled event
+  PASS refill over capacity rejected
+  PASS refill error names max addable (350)
+  PASS history type filter Used shows 2
+  PASS history type filter Refilled shows 1
+  PASS history date range shows 2
+  PASS history clear restores 3
+  PASS history count line
+  PASS 3 supplies total
+  PASS toothpaste badge Out of Stock
+  PASS stats: total 3
+  PASS stats: out 1
+  PASS stats: due 1 (toothpaste out of stock)
+  PASS upcoming refills lists Toothpaste
+  PASS search oil finds 1
+  PASS no-match shows empty state
+  PASS category filter Cleaning finds 1
+  PASS status filter Out of Stock finds 1
+  PASS sort alphabetical first is Cooking Oil
+  PASS sort lowest first is Toothpaste (0%)
+  PASS sort priority first is Toothpaste (out)
+  PASS edit capacity below remaining rejected
+  PASS edit saved new name
+  PASS delete dialog opens
+  PASS Toothpaste deleted
+  PASS history still 3 entries after delete
+  PASS deleted supply history keeps name
+  PASS reload: history still 3
+  PASS reload: total still 2
+  PASS stored JSON version 1, 2 supplies
+  PASS JSON export valid, 2 supplies, 3 history
+  PASS CSV export header + 3 rows
+  PASS bad import rejected
+  PASS bad import keeps 2 supplies
+  PASS good import accepted
+  PASS good import replaces data (1 supply)
+  PASS imported theme light applied
+  PASS dark theme applies
+  PASS dark theme persists after reload
+  PASS lowercase delete keeps button disabled
+  PASS DELETE enables button
+  PASS delete-all empties stats
+  PASS delete-all shows empty state
+  PASS no overflow at 375px (inner 375, scroll 375)
+  PASS no overflow at 768px (inner 768, scroll 768)
+  PASS no overflow at 1024px (inner 1024, scroll 1024)
+  PASS no overflow at 1440px (inner 1440, scroll 1440)
+  PASS bottom nav visible at 375px
+  PASS sidebar visible at 1280px
+  PASS keyboard focus lands on a control (A outline:3px solid)
+  PASS service worker active
+  PASS sw cache refillradar-v1 exists
+  PASS offline reload still shows app
+  PASS zero page errors (0)
+  PASS zero console errors (0)
+  PASS zero external requests (0)
+
+92 passed, 0 failed

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="RefillRadar — track everyday essentials, see when they run out, and refill before you do.">
+<meta name="theme-color" content="#166534">
+<title>RefillRadar — Never run out of everyday essentials</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png" type="image/png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="app">
+  <aside class="sidebar" aria-label="Main navigation">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7s6.5 7 6.5 11.3a6.5 6.5 0 1 1-13 0C5.5 9.7 12 2.7 12 2.7z"/><path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5"/></svg>
+      </span>
+      <span class="brand-text"><span class="brand-name">RefillRadar</span><span class="brand-tag">Never run out</span></span>
+    </div>
+    <nav class="side-nav" aria-label="Sections">
+      <a href="#/dashboard" class="nav-link" data-page="dashboard">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+        Dashboard</a>
+      <a href="#/supplies" class="nav-link" data-page="supplies">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+        My Supplies</a>
+      <a href="#/history" class="nav-link" data-page="history">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        Usage History</a>
+      <a href="#/settings" class="nav-link" data-page="settings">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Settings</a>
+    </nav>
+    <p class="side-foot">Your data stays on this device.</p>
+  </aside>
+
+  <main id="main" class="main" tabindex="-1">
+    <!-- Dashboard -->
+    <section class="page" id="page-dashboard" aria-labelledby="dashboard-title">
+      <div class="page-head">
+        <div>
+          <h1 id="dashboard-title">Dashboard</h1>
+          <p class="page-sub">An overview of your supplies and upcoming refills.</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="dash-add-supply">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Add Supply</button>
+      </div>
+      <div class="stats" role="group" aria-label="Supply statistics">
+        <article class="stat-card"><p class="stat-label">Total Supplies</p><p class="stat-value" id="stat-total">0</p></article>
+        <article class="stat-card stat-warn"><p class="stat-label">Running Low</p><p class="stat-value" id="stat-low">0</p></article>
+        <article class="stat-card stat-danger"><p class="stat-label">Out of Stock</p><p class="stat-value" id="stat-out">0</p></article>
+        <article class="stat-card"><p class="stat-label">Refills Due Within 7 Days</p><p class="stat-value" id="stat-due">0</p></article>
+      </div>
+      <div class="dash-grid">
+        <article class="panel">
+          <h2>Upcoming refills</h2>
+          <div id="upcoming-list" class="mini-list"></div>
+        </article>
+        <article class="panel">
+          <h2>Recently updated</h2>
+          <div id="recent-list" class="mini-list"></div>
+        </article>
+      </div>
+      <div class="empty-state" id="dash-empty" hidden>
+        <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7s6.5 7 6.5 11.3a6.5 6.5 0 1 1-13 0C5.5 9.7 12 2.7 12 2.7z"/><path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5"/></svg>
+        <h2>No supplies yet</h2>
+        <p>Add your first essential — toothpaste, shampoo, detergent, cooking oil — and RefillRadar will track how fast you use it and when to refill.</p>
+        <button type="button" class="btn btn-primary" id="dash-empty-add">Add your first supply</button>
+      </div>
+    </section>
+
+    <!-- Supplies -->
+    <section class="page" id="page-supplies" aria-labelledby="supplies-title" hidden>
+      <div class="page-head">
+        <div>
+          <h1 id="supplies-title">My Supplies</h1>
+          <p class="page-sub">Add, edit, search and manage your essentials.</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="supplies-add">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Add Supply</button>
+      </div>
+      <div class="toolbar" role="search">
+        <label class="visually-hidden" for="search-input">Search supplies</label>
+        <input type="search" id="search-input" placeholder="Search by name, category or notes" autocomplete="off">
+        <label class="visually-hidden" for="filter-category">Filter by category</label>
+        <select id="filter-category"></select>
+        <label class="visually-hidden" for="filter-status">Filter by status</label>
+        <select id="filter-status">
+          <option value="all">All statuses</option>
+          <option value="ok">In Stock</option>
+          <option value="low">Running Low</option>
+          <option value="out">Out of Stock</option>
+        </select>
+        <label class="visually-hidden" for="sort-select">Sort supplies</label>
+        <select id="sort-select">
+          <option value="priority">Refill priority</option>
+          <option value="alpha">Alphabetical</option>
+          <option value="recent">Recently added</option>
+          <option value="lowest">Lowest remaining</option>
+        </select>
+      </div>
+      <div class="card-grid" id="supply-grid"></div>
+      <div class="empty-state" id="supplies-empty" hidden>
+        <h2>Nothing here yet</h2>
+        <p>Add a supply to start tracking it, or clear your search and filters.</p>
+        <button type="button" class="btn btn-primary" id="supplies-empty-add">Add a supply</button>
+      </div>
+    </section>
+
+    <!-- History -->
+    <section class="page" id="page-history" aria-labelledby="history-title" hidden>
+      <div class="page-head">
+        <div>
+          <h1 id="history-title">Usage History</h1>
+          <p class="page-sub">Every consumption and refill event, with its date and quantity.</p>
+        </div>
+        <button type="button" class="btn" id="history-export-csv">Export history (CSV)</button>
+      </div>
+      <div class="toolbar">
+        <label class="visually-hidden" for="history-supply">Filter by supply</label>
+        <select id="history-supply"></select>
+        <label class="visually-hidden" for="history-type">Filter by event type</label>
+        <select id="history-type">
+          <option value="all">All events</option>
+          <option value="consumption">Used</option>
+          <option value="refill">Refilled</option>
+        </select>
+        <label for="history-from">From</label>
+        <input type="date" id="history-from">
+        <label for="history-to">To</label>
+        <input type="date" id="history-to">
+        <button type="button" class="btn btn-small" id="history-clear">Clear filters</button>
+      </div>
+      <div class="panel">
+        <ul class="history-list" id="history-list"></ul>
+        <p class="muted" id="history-count" role="status"></p>
+      </div>
+      <div class="empty-state" id="history-empty" hidden>
+        <h2>No history yet</h2>
+        <p>Record usage or a refill on any supply and it will appear here.</p>
+      </div>
+    </section>
+
+    <!-- Settings -->
+    <section class="page" id="page-settings" aria-labelledby="settings-title" hidden>
+      <div class="page-head">
+        <div>
+          <h1 id="settings-title">Settings</h1>
+          <p class="page-sub">Appearance, backups and your data.</p>
+        </div>
+      </div>
+      <div class="settings-grid">
+        <article class="panel">
+          <h2>Appearance</h2>
+          <fieldset class="theme-field">
+            <legend>Theme</legend>
+            <label><input type="radio" name="theme" value="light"> Light</label>
+            <label><input type="radio" name="theme" value="dark"> Dark</label>
+            <label><input type="radio" name="theme" value="system"> System</label>
+          </fieldset>
+          <p class="muted">System follows your device setting.</p>
+        </article>
+        <article class="panel">
+          <h2>Backup &amp; restore</h2>
+          <p class="muted">Export a JSON backup of all supplies and history, or restore from one. A backup is checked strictly — one bad entry rejects the whole file and your current data stays untouched.</p>
+          <div class="btn-row">
+            <button type="button" class="btn" id="export-json">Export backup (JSON)</button>
+            <label class="btn btn-file" for="import-file">Import backup (JSON)</label>
+            <input type="file" id="import-file" accept=".json,application/json" class="visually-hidden">
+          </div>
+          <p class="muted" id="import-status" role="status"></p>
+          <p id="corrupt-box" hidden>Some saved data could not be read. <button type="button" class="btn btn-small" id="download-corrupt">Download the unreadable data</button> <button type="button" class="btn btn-small" id="dismiss-corrupt">Dismiss</button></p>
+        </article>
+        <article class="panel">
+          <h2>History export</h2>
+          <p class="muted">Download every usage and refill event as a CSV file.</p>
+          <button type="button" class="btn" id="settings-export-csv">Export history (CSV)</button>
+        </article>
+        <article class="panel panel-danger">
+          <h2>Delete all data</h2>
+          <p class="muted">This removes every supply and every history record. It cannot be undone. Export a backup first if you want to keep a copy.</p>
+          <button type="button" class="btn btn-danger" id="delete-all-open">Delete all data</button>
+        </article>
+        <article class="panel">
+          <h2>About</h2>
+          <p class="muted">RefillRadar stores everything in this browser only (localStorage). No account, no server, no tracking. Works offline after the first visit.</p>
+          <p class="muted" id="storage-info" role="status"></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Sections">
+    <a href="#/dashboard" class="bottom-link" data-page="dashboard">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+      <span>Dashboard</span></a>
+    <a href="#/supplies" class="bottom-link" data-page="supplies">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+      <span>Supplies</span></a>
+    <a href="#/history" class="bottom-link" data-page="history">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span>History</span></a>
+    <a href="#/settings" class="bottom-link" data-page="settings">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>Settings</span></a>
+  </nav>
+</div>
+
+<!-- Supply add/edit dialog -->
+<div class="dialog-overlay" id="supply-dialog" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="supply-dialog-title">
+    <h2 id="supply-dialog-title">Add Supply</h2>
+    <form id="supply-form" novalidate>
+      <input type="hidden" id="supply-id">
+      <div class="field">
+        <label for="supply-name">Product name</label>
+        <input type="text" id="supply-name" maxlength="100" required autocomplete="off" placeholder="e.g. Laundry Detergent">
+        <p class="field-hint">2–100 characters.</p>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="supply-category">Category</label>
+          <select id="supply-category"></select>
+        </div>
+        <div class="field">
+          <label for="supply-unit">Unit</label>
+          <select id="supply-unit"></select>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="supply-capacity">Maximum capacity</label>
+          <input type="number" id="supply-capacity" min="0.01" step="any" required inputmode="decimal" placeholder="e.g. 1000">
+        </div>
+        <div class="field">
+          <label for="supply-remaining">Current remaining</label>
+          <input type="number" id="supply-remaining" min="0" step="any" required inputmode="decimal" placeholder="e.g. 250">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="supply-threshold">Low-stock threshold (%)</label>
+          <input type="number" id="supply-threshold" min="1" max="100" step="1" required inputmode="numeric" value="20">
+          <p class="field-hint">Warns when remaining falls to this % of capacity.</p>
+        </div>
+        <div class="field">
+          <label for="supply-purchase">Purchase date <span class="optional">(optional)</span></label>
+          <input type="date" id="supply-purchase">
+        </div>
+      </div>
+      <div class="field">
+        <label for="supply-notes">Notes <span class="optional">(optional)</span></label>
+        <textarea id="supply-notes" maxlength="500" rows="2" placeholder="e.g. Bought on sale, 2 for 1"></textarea>
+      </div>
+      <p class="form-error" id="supply-form-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn" data-close>Cancel</button>
+        <button type="submit" class="btn btn-primary" id="supply-submit">Save Supply</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Record usage dialog -->
+<div class="dialog-overlay" id="usage-dialog" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="usage-dialog-title">
+    <h2 id="usage-dialog-title">Record Usage</h2>
+    <p class="muted" id="usage-supply-line"></p>
+    <form id="usage-form" novalidate>
+      <input type="hidden" id="usage-supply-id">
+      <div class="field">
+        <label for="usage-amount">Amount used</label>
+        <input type="number" id="usage-amount" min="0.01" step="any" required inputmode="decimal" placeholder="e.g. 50">
+        <p class="field-hint" id="usage-hint"></p>
+      </div>
+      <div class="field">
+        <label for="usage-date">Date</label>
+        <input type="date" id="usage-date" required>
+      </div>
+      <p class="form-error" id="usage-form-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn" data-close>Cancel</button>
+        <button type="submit" class="btn btn-primary">Record Usage</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Record refill dialog -->
+<div class="dialog-overlay" id="refill-dialog" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="refill-dialog-title">
+    <h2 id="refill-dialog-title">Record Refill</h2>
+    <p class="muted" id="refill-supply-line"></p>
+    <form id="refill-form" novalidate>
+      <input type="hidden" id="refill-supply-id">
+      <div class="field">
+        <label for="refill-amount">Amount added</label>
+        <input type="number" id="refill-amount" min="0.01" step="any" required inputmode="decimal" placeholder="e.g. 500">
+        <p class="field-hint" id="refill-hint"></p>
+      </div>
+      <div class="field">
+        <label for="refill-date">Date</label>
+        <input type="date" id="refill-date" required>
+      </div>
+      <p class="form-error" id="refill-form-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn" data-close>Cancel</button>
+        <button type="submit" class="btn btn-primary">Record Refill</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Delete supply dialog -->
+<div class="dialog-overlay" id="delete-dialog" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="delete-dialog-title">
+    <h2 id="delete-dialog-title">Delete supply?</h2>
+    <p id="delete-dialog-text"></p>
+    <p class="muted">Its usage history stays in Usage History.</p>
+    <div class="dialog-actions">
+      <button type="button" class="btn" data-close>Cancel</button>
+      <button type="button" class="btn btn-danger" id="delete-confirm">Delete Supply</button>
+    </div>
+  </div>
+</div>
+
+<!-- Delete all dialog -->
+<div class="dialog-overlay" id="delete-all-dialog" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="delete-all-title">
+    <h2 id="delete-all-title">Delete all data?</h2>
+    <p>This removes every supply and every history record. It cannot be undone.</p>
+    <form id="delete-all-form" novalidate>
+      <div class="field">
+        <label for="delete-all-input">Type DELETE to confirm</label>
+        <input type="text" id="delete-all-input" autocomplete="off" placeholder="DELETE">
+      </div>
+      <p class="form-error" id="delete-all-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn" data-close>Cancel</button>
+        <button type="submit" class="btn btn-danger" id="delete-all-submit" disabled>Delete Everything</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="calculations.js"></script>
+<script src="storage.js"></script>
+<script src="backup.js"></script>
+<script src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () { /* offline support is a bonus, not a blocker */ });
+  });
+}
+</script>
+</body>
+</html>

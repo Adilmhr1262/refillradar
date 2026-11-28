@@ -1,0 +1,44 @@
+  PASS A setup: 1 supply, 2 history entries, dark theme
+  PASS A: stored data identical after browser restart
+  PASS A: supply name kept (Restart Oil)
+  PASS A: remaining kept (3 L after two 0.5 uses)
+  PASS A: history kept (2 entries)
+  PASS A: dark theme kept
+  PASS A: stats kept (total 1)
+  PASS A: zero page errors
+  PASS B: Tab reaches nav link My Supplies
+  PASS B: Enter opens My Supplies
+  PASS B: Tab reaches nav link Usage History
+  PASS B: Enter opens Usage History
+  PASS B: Tab reaches nav link Settings
+  PASS B: Enter opens Settings
+  PASS B: Shift+Tab reaches nav link Dashboard
+  PASS B: Enter opens Dashboard
+  PASS B: dialog opens by keyboard
+  PASS B: focus lands inside dialog
+  PASS B: focus still inside dialog after 25 Tabs
+  PASS B: Escape closes dialog
+  PASS B: focus returns to Add Supply after Escape
+  PASS B: Tab reaches notes field
+  PASS B: Tab reaches Save Supply
+  PASS B: keyboard form saved Keyboard Soap
+  PASS B: keyboard form kept notes
+  PASS B: focus returns to a visible control after submit
+  PASS B: Tab reaches Delete Supply
+  PASS B: keyboard delete removed the supply
+  PASS B: focus lands on a visible control after delete
+  PASS B: system theme follows OS dark
+  PASS B: system theme follows OS light
+  PASS B: zero page errors
+  PASS C: service worker controls the page
+  PASS C: offline reload shows the app
+  PASS C: supply created offline (total 1)
+  PASS C: offline reload keeps the supply
+  PASS C: offline usage kept in history
+  PASS C: JSON backup exports offline (1 supply, 1 history)
+  PASS C: zero page errors
+  PASS C: zero console errors
+  PASS D: history keeps the deleted supply entry
+  PASS D: deleted supply name still shown
+
+42 passed, 0 failed
